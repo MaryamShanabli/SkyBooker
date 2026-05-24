@@ -1,0 +1,58 @@
+﻿@model IEnumerable<SkyBooker.Models.Airport>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Airports Management";
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add New Airport</a>
+
+@if (ViewData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @ViewData["Error"]
+    </div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Code</th>
+            <th>City</th>
+            <th>Country</th>
+            <th>Timezone</th>
+            <th style="width: 220px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var airport in Model)
+        {
+            <tr>
+                <td>@airport.AirportName</td>
+                <td>@airport.AirportCode</td>
+                <td>@airport.City</td>
+                <td>@airport.Country</td>
+                <td>@airport.Timezone</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@airport.AirportId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@airport.AirportId" class="btn btn-warning btn-sm">Edit</a>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@airport.AirportId"
+                          method="post"
+                          class="d-inline"
+                          onsubmit="return confirm('Are you sure you want to delete this airport?');">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Delete
+                        </button>
+                    </form>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

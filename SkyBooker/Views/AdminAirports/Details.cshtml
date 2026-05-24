@@ -1,0 +1,48 @@
+﻿@model SkyBooker.Models.Airport
+
+<h2>@Model.AirportName Details</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <p><strong>Code:</strong> @Model.AirportCode</p>
+        <p><strong>City:</strong> @Model.City</p>
+        <p><strong>Country:</strong> @Model.Country</p>
+        <p><strong>Timezone:</strong> @Model.Timezone</p>
+    </div>
+</div>
+
+<h4>Departure Flights</h4>
+@if (Model.DepartureFlights.Any())
+{
+    <div class="row">
+        @foreach (var flight in Model.DepartureFlights)
+        {
+            <div class="col-md-6 mb-3">
+                @Html.Partial("_FlightCard", flight)
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>No departure flights.</p>
+}
+
+<h4>Arrival Flights</h4>
+@if (Model.ArrivalFlights.Any())
+{
+    <div class="row">
+        @foreach (var flight in Model.ArrivalFlights)
+        {
+            <div class="col-md-6 mb-3">
+                @Html.Partial("_FlightCard", flight)
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>No arrival flights.</p>
+}
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>

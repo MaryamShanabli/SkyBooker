@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "My Reports";
+}
+
+<h2 class="mb-4">📊 My Travel Reports</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h6>Total Bookings</h6>
+            <h3>@ViewBag.TotalBookings</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h6>Total Spent</h6>
+            <h3>@ViewBag.TotalSpent $</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h6>Upcoming Flights</h6>
+            <h3>@ViewBag.UpcomingFlights</h3>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<h4>Monthly Spending</h4>
+<table class="table table-bordered">
+    <tr>
+        <th>Month</th>
+        <th>Total</th>
+    </tr>
+    @foreach (var item in ViewBag.MonthlySpending)
+    {
+        <tr>
+            <td>@item.Month</td>
+            <td>@item.Total</td>
+        </tr>
+    }
+</table>
+
+<h4 class="mt-4">Most Flown Airlines</h4>
+<table class="table table-bordered">
+    <tr>
+        <th>Airline</th>
+        <th>Flights</th>
+    </tr>
+    @foreach (var item in ViewBag.AirlinesReport)
+    {
+        <tr>
+            <td>@item.Airline</td>
+            <td>@item.Count</td>
+        </tr>
+    }
+</table>

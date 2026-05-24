@@ -1,0 +1,129 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h6>Total Revenue</h6>
+                <h4>@ViewBag.TotalRevenue</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h6>Bookings This Month</h6>
+                <h4>@ViewBag.TotalBookingsThisMonth</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h6>Active Flights</h6>
+                <h4>@ViewBag.ActiveFlights</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h6>Registered Users</h6>
+                <h4>@ViewBag.RegisteredUsers</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4 shadow">
+    <div class="card-header fw-bold">Monthly Revenue</div>
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Total Revenue</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ViewBag.MonthlyRevenue)
+            {
+                <tr>
+                    <td>@item.Month</td>
+                    <td>@item.Year</td>
+                    <td>@item.TotalRevenue</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="card mb-4 shadow">
+    <div class="card-header fw-bold">Popular Routes</div>
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr>
+                <th>Route</th>
+                <th>Bookings</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ViewBag.PopularRoutes)
+            {
+                <tr>
+                    <td>@item.Route</td>
+                    <td>@item.BookingCount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="card mb-4 shadow">
+    <div class="card-header fw-bold">Airline Performance</div>
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr>
+                <th>Airline</th>
+                <th>Bookings</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ViewBag.AirlinePerformance)
+            {
+                <tr>
+                    <td>@item.AirlineName</td>
+                    <td>@item.BookingCount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="card mb-4 shadow">
+    <div class="card-header fw-bold">Booking Trends (Last 30 Days)</div>
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Bookings</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ViewBag.BookingTrends)
+            {
+                <tr>
+                    <td>@item.Date.ToShortDateString()</td>
+                    <td>@item.BookingCount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

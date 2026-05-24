@@ -1,0 +1,42 @@
+﻿@model SkyBooker.Models.Flight
+
+@if (Model == null)
+{
+    <div class="alert alert-danger">
+        Flight data is missing
+    </div>
+    return;
+}
+
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <h5 class="fw-bold">
+            @(Model.Airline?.AirlineName ?? "Unknown Airline")
+            (@Model.FlightNumber)
+        </h5>
+
+        <p>
+            <strong>@(Model.DepartureAirport?.AirportCode ?? "---")</strong>
+            →
+            <strong>@(Model.ArrivalAirport?.AirportCode ?? "---")</strong>
+        </p>
+
+        <p>
+            Departure: @Model.DepartureTime <br />
+            Arrival: @Model.ArrivalTime
+        </p>
+
+        <p class="fw-bold text-primary">
+            $@Model.BasePrice
+        </p>
+
+        <p>Seats Available: @Model.AvailableSeats</p>
+
+        <a asp-controller="Flights"
+           asp-action="Details"
+           asp-route-id="@Model.FlightId"
+           class="btn btn-outline-primary">
+            View Details
+        </a>
+    </div>
+</div>

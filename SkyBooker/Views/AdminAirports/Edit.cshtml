@@ -1,0 +1,43 @@
+﻿@model SkyBooker.Models.Airport
+
+<h2>Edit Airport</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="AirportId" />
+
+    <div class="mb-3">
+        <label asp-for="AirportName"></label>
+        <input asp-for="AirportName" class="form-control" />
+        <span asp-validation-for="AirportName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AirportCode"></label>
+        <input asp-for="AirportCode" class="form-control" />
+        <span asp-validation-for="AirportCode" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="City"></label>
+        <input asp-for="City" class="form-control" />
+        <span asp-validation-for="City" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Country"></label>
+        <input asp-for="Country" class="form-control" />
+        <span asp-validation-for="Country" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Timezone"></label>
+        <input asp-for="Timezone" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

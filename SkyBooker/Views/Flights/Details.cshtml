@@ -1,0 +1,31 @@
+﻿@model SkyBooker.Models.Flight
+@{
+    ViewData["Title"] = "Flight Details";
+}
+
+<h2 class="mb-3">✈ Flight Details</h2>
+
+<div class="card shadow-sm p-4">
+    <h4>@Model.Airline.AirlineName - @Model.FlightNumber</h4>
+
+    <p>
+        <strong>From:</strong> @Model.DepartureAirport.AirportName (@Model.DepartureAirport.City) <br />
+        <strong>To:</strong> @Model.ArrivalAirport.AirportName (@Model.ArrivalAirport.City)
+    </p>
+
+    <p>
+        Departure: @Model.DepartureTime <br />
+        Arrival: @Model.ArrivalTime
+    </p>
+
+    <p class="fw-bold text-primary">
+        Price: $@Model.BasePrice
+    </p>
+
+    <a asp-controller="Bookings"
+       asp-action="Create"
+       asp-route-flightId="@Model.FlightId"
+       class="btn btn-success">
+        Book This Flight
+    </a>
+</div>

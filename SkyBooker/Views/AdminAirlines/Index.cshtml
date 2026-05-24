@@ -1,0 +1,85 @@
+﻿@model IEnumerable<SkyBooker.Models.Airline>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Airlines Management";
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Add New Airline
+</a>
+
+@if (ViewData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @ViewData["Error"]
+    </div>
+}
+
+@if (ViewData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @ViewData["Success"]
+    </div>
+}
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">
+        No airlines found.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Code</th>
+                <th>Country</th>
+                <th>Established</th>
+                <th>Status</th>
+                <th style="width: 220px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var airline in Model)
+            {
+                <tr>
+                    <td>@airline.AirlineName</td>
+                    <td>@airline.AirlineCode</td>
+                    <td>@airline.Country</td>
+                    <td>@airline.EstablishedYear</td>
+                    <td>@airline.Status</td>
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@airline.AirlineId"
+                           class="btn btn-info btn-sm">
+                            Details
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@airline.AirlineId"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <form asp-action="Delete"
+                              asp-route-id="@airline.AirlineId"
+                              method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('Are you sure you want to delete this airline?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

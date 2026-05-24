@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold text-primary">
+            ✈ Discover Your Next Destination
+        </h1>
+        <p class="fs-5 text-muted">
+            Search, compare, and book flights easily with SkyBooker
+        </p>
+
+        <a asp-controller="Flights"
+           asp-action="Search"
+           class="btn btn-primary btn-lg mt-3">
+            Search Flights
+        </a>
+    </div>
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold">@ViewBag.TotalFlights+</h3>
+                <p class="text-muted">Available Flights</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold">@ViewBag.TotalDestinations+</h3>
+                <p class="text-muted">Destinations Worldwide</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">🌍 Popular Destinations</h5>
+                <p class="card-text">
+                    Fly to the most popular cities around the world.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">💺 Easy Booking</h5>
+                <p class="card-text">
+                    Simple and fast booking experience for everyone.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">🔒 Secure Payments</h5>
+                <p class="card-text">
+                    Your data and payments are fully protected.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

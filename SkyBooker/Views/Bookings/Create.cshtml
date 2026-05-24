@@ -1,0 +1,179 @@
+﻿@model SkyBooker.Controllers.BookingCreateViewModel
+@{
+    ViewData["Title"] = "Book Flight";
+    var flight = ViewBag.Flight as SkyBooker.Models.Flight;
+    var seatClasses = ViewBag.SeatClasses as IEnumerable<SkyBooker.Models.SeatClass>;
+}
+
+<div class="container mt-4">
+    <h2>✈️ Book Flight</h2>
+
+    @if (flight != null)
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Flight Details</h5>
+            </div>
+            <div class="card-body">
+                @Html.Partial("_FlightCard", flight)
+            </div>
+        </div>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="FlightId" />
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Booking Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="NumberOfPassengers" class="form-label">Number of Passengers</label>
+                            <input asp-for="NumberOfPassengers" class="form-control"
+                                   type="number" min="1" max="9"
+                                   onchange="updatePassengerForms(this.value)" />
+                            <span asp-validation-for="NumberOfPassengers" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Price per Passenger</label>
+                            <input type="text" class="form-control"
+                                   value="$@flight.BasePrice" readonly />
+                        </div>
+                    </div>
+
+                    <div id="passengerForms">
+                        @for (int i = 0; i < Model.Passengers.Count; i++)
+                        {
+                            <div class="passenger-form border rounded p-3 mb-3">
+                                <h6>Passenger @(i + 1)</h6>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label asp-for="Passengers[i].FirstName" class="form-label">First Name</label>
+                                        <input asp-for="Passengers[i].FirstName" class="form-control" />
+                                        <span asp-validation-for="Passengers[i].FirstName" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="Passengers[i].LastName" class="form-label">Last Name</label>
+                                        <input asp-for="Passengers[i].LastName" class="form-control" />
+                                        <span asp-validation-for="Passengers[i].LastName" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-2">
+                                    <div class="col-md-6">
+                                        <label asp-for="Passengers[i].Email" class="form-label">Email</label>
+                                        <input asp-for="Passengers[i].Email" class="form-control" type="email" />
+                                        <span asp-validation-for="Passengers[i].Email" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="Passengers[i].PhoneNumber" class="form-label">Phone Number</label>
+                                        <input asp-for="Passengers[i].PhoneNumber" class="form-control" />
+                                        <span asp-validation-for="Passengers[i].PhoneNumber" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-2">
+                                    <div class="col-md-6">
+                                        <label asp-for="Passengers[i].DateOfBirth" class="form-label">Date of Birth</label>
+                                        <input asp-for="Passengers[i].DateOfBirth" class="form-control" type="date" />
+                                        <span asp-validation-for="Passengers[i].DateOfBirth" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="Passengers[i].PassportNumber" class="form-label">Passport Number</label>
+                                        <input asp-for="Passengers[i].PassportNumber" class="form-control" />
+                                        <span asp-validation-for="Passengers[i].PassportNumber" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-2">
+                                    <div class="col-md-6">
+                                        <label asp-for="Passengers[i].SeatClass" class="form-label">Seat Class</label>
+                                        <select asp-for="Passengers[i].SeatClass" class="form-select">
+                                            @foreach (var seatClass in seatClasses)
+                                            {
+                                                <option value="@seatClass">@seatClass</option>
+                                            }
+                                        </select>
+                                        <span asp-validation-for="Passengers[i].SeatClass" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        <h5>Total Price: <span id="totalPrice">$@(flight.BasePrice* Model.NumberOfPassengers)</span></h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-controller="Flights" asp-action="Search" class="btn btn-secondary">Back to Search</a>
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-check-circle"></i> Confirm Booking
+                </button>
+            </div>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <p>Flight not found. Please return to search.</p>
+            <a asp-controller="Flights" asp-action="Search" class="btn btn-primary">Search Flights</a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function updatePassengerForms(count) {
+            const passengerForms = document.getElementById('passengerForms');
+            const currentCount = passengerForms.children.length;
+
+            if (count > currentCount) {
+                for (let i = currentCount; i < count; i++) {
+                    const newForm = document.querySelector('.passenger-form').cloneNode(true);
+                    const inputs = newForm.querySelectorAll('input, select');
+
+                    inputs.forEach(input => {
+                        const name = input.name.replace(/\[\d+\]/, `[${i}]`);
+                        input.name = name;
+                        input.id = name.replace(/\[/g, '_').replace(/\]/g, '');
+
+                        if (input.type !== 'hidden') {
+                            input.value = '';
+                        }
+                    });
+
+                    const labels = newForm.querySelectorAll('label');
+                    labels.forEach(label => {
+                        const forAttr = label.getAttribute('for');
+                        if (forAttr) {
+                            const newFor = forAttr.replace(/\[\d+\]/, `[${i}]`);
+                            label.setAttribute('for', newFor.replace(/\[/g, '_').replace(/\]/g, ''));
+                        }
+                    });
+
+                    newForm.querySelector('h6').textContent = `Passenger ${i + 1}`;
+
+                    passengerForms.appendChild(newForm);
+                }
+            } else if (count < currentCount) {
+                while (passengerForms.children.length > count) {
+                    passengerForms.removeChild(passengerForms.lastChild);
+                }
+            }
+
+            updateTotalPrice(count);
+        }
+
+        function updateTotalPrice(passengerCount) {
+            const basePrice = @flight?.BasePrice ?? 0;
+            const totalPrice = basePrice * passengerCount;
+            document.getElementById('totalPrice').textContent = '$' + totalPrice.toFixed(2);
+        }
+    </script>
+}

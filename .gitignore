@@ -1,0 +1,32 @@
+# === SKYBOOKER .gitignore ===
+# Paste this as .gitignore in the SkyBooker solution root
+
+# Build outputs
+bin/
+obj/
+*.user
+
+# Secrets — NEVER push these
+appsettings.Development.json
+appsettings.Production.json
+# Keep appsettings.json but remove connection string — use environment variables
+
+# Visual Studio / Rider
+.vs/
+*.suo
+*.user
+.idea/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# NuGet
+packages/
+*.nupkg
+
+# Migrations — you CAN push these (they document your schema evolution)
+# Migrations/ is NOT ignored
+
+# Publish output
+publish/

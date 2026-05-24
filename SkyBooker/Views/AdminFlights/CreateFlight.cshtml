@@ -1,0 +1,59 @@
+﻿@model SkyBooker.Models.Flight
+
+@{
+    ViewData["Title"] = Model.FlightId == 0 ? "Create Flight" : "Edit Flight";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="@(Model.FlightId == 0 ? "CreateFlight" : "EditFlight")" method="post">
+    @Html.AntiForgeryToken()
+
+    
+    <input type="hidden" asp-for="FlightId" />
+
+    <div class="mb-3">
+        <label asp-for="AirlineId" class="form-label">Airline</label>
+        <select asp-for="AirlineId" class="form-control" asp-items="@(ViewBag.Airlines as SelectList)">
+            <option value="">-- Select Airline --</option>
+        </select>
+        <span asp-validation-for="AirlineId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DepartureAirportId" class="form-label">Departure Airport</label>
+        <select asp-for="DepartureAirportId" class="form-control" asp-items="@(ViewBag.Airports as SelectList)">
+            <option value="">-- Select Departure Airport --</option>
+        </select>
+        <span asp-validation-for="DepartureAirportId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ArrivalAirportId" class="form-label">Arrival Airport</label>
+        <select asp-for="ArrivalAirportId" class="form-control" asp-items="@(ViewBag.Airports as SelectList)">
+            <option value="">-- Select Arrival Airport --</option>
+        </select>
+        <span asp-validation-for="ArrivalAirportId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DepartureTime" class="form-label">Departure Time</label>
+        <input asp-for="DepartureTime" type="datetime-local" class="form-control" />
+        <span asp-validation-for="DepartureTime" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ArrivalTime" class="form-label">Arrival Time</label>
+        <input asp-for="ArrivalTime" type="datetime-local" class="form-control" />
+        <span asp-validation-for="ArrivalTime" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">
+        @(Model.FlightId == 0 ? "Create" : "Save Changes")
+    </button>
+    <a asp-action="FlightsList" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

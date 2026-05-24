@@ -1,0 +1,177 @@
+﻿@model SkyBooker.Models.Booking
+@{
+    ViewData["Title"] = "Booking Details";
+}
+
+<div class="container mt-4">
+    <h2>📄 Booking Details</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Booking Information</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Booking Reference:</dt>
+                        <dd class="col-sm-8">
+                            <strong class="text-primary">@Model.BookingReference</strong>
+                        </dd>
+
+                        <dt class="col-sm-4">Booking Date:</dt>
+                        <dd class="col-sm-8">@Model.BookingDate.ToString("f")</dd>
+
+                        <dt class="col-sm-4">Total Price:</dt>
+                        <dd class="col-sm-8">
+                            <span class="fw-bold text-success">$@Model.TotalPrice</span>
+                        </dd>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Number of Passengers:</dt>
+                        <dd class="col-sm-8">@Model.NumberOfPassengers</dd>
+
+                        <dt class="col-sm-4">Flight Number:</dt>
+                        <dd class="col-sm-8">@Model.Flight?.FlightNumber</dd>
+
+                        <dt class="col-sm-4">Status:</dt>
+                        <dd class="col-sm-8">
+                            @{
+                                var badgeClass = Model.BookingStatus switch
+                                {
+                                    BookingStatus.Confirmed => "bg-success",
+                                    BookingStatus.Cancelled => "bg-danger",
+                                    BookingStatus.Completed => "bg-info",
+                                    _ => "bg-secondary"
+                                };
+                            }
+                            <span class="badge @badgeClass fs-6">@Model.BookingStatus</span>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h5>Flight Summary</h5>
+                @if (Model.Flight != null)
+                {
+                    <div class="border rounded p-3">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <p><strong>Airline:</strong><br />@Model.Flight.Airline?.AirlineName</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p>
+                                    <strong>Departure:</strong><br />
+                                    @Model.Flight.DepartureAirport?.AirportName (@Model.Flight.DepartureAirport?.AirportCode)<br />
+                                    @Model.Flight.DepartureTime.ToString("MMM dd, yyyy HH:mm")
+                                </p>
+                            </div>
+                            <div class="col-md-4">
+                                <p>
+                                    <strong>Arrival:</strong><br />
+                                    @Model.Flight.ArrivalAirport?.AirportName (@Model.Flight.ArrivalAirport?.AirportCode)<br />
+                                    @Model.Flight.ArrivalTime.ToString("MMM dd, yyyy HH:mm")
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white">
+            <h4 class="mb-0">Passengers (@Model.FlightPassengers.Count)</h4>
+        </div>
+        <div class="card-body">
+            @if (Model.FlightPassengers.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Date of Birth</th>
+                                <th>Passport Number</th>
+                                <th>Seat Class</th>
+                                <th>Seat Number</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int passengerIndex = 1;
+                                foreach (var flightPassenger in Model.FlightPassengers)
+                                {
+                                    var passenger = flightPassenger.Passenger;
+                                    <tr>
+                                        <td>@passengerIndex</td>
+                                        <td>
+                                            <strong>@passenger.FirstName @passenger.LastName</strong>
+                                        </td>
+                                        <td>@passenger.Email</td>
+                                        <td>@passenger.PhoneNumber</td>
+                                        <td>@passenger.DateOfBirth.ToString("yyyy-MM-dd")</td>
+                                        <td>@passenger.PassportNumber</td>
+                                        <td>
+                                            @{
+                                                var seatClassBadge = flightPassenger.Class switch
+                                                {
+                                                    SeatClass.Economy => "bg-secondary",
+                                                    SeatClass.Business => "bg-primary",
+                                                    SeatClass.FirstClass => "bg-warning",
+                                                    _ => "bg-light"
+                                                };
+                                            }
+                                            <span class="badge @seatClassBadge">@flightPassenger.Class</span>
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(flightPassenger.SeatNumber))
+                                            {
+                                                <span class="badge bg-info">@flightPassenger.SeatNumber</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">Assigned at check-in</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    passengerIndex++;
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    No passenger information available.
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-between">
+        <a asp-action="MyBookings" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left"></i> Back to My Bookings
+        </a>
+
+        @if (Model.BookingStatus == BookingStatus.Confirmed)
+        {
+            <form asp-action="Cancel" asp-route-id="@Model.BookingId" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Are you sure you want to cancel this booking?')">
+                    <i class="fas fa-times"></i> Cancel Booking
+                </button>
+            </form>
+        }
+    </div>
+</div>

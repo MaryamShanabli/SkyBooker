@@ -1,0 +1,37 @@
+﻿@model IEnumerable<SkyBooker.Models.Flight>
+
+<h2>Flights Management</h2>
+
+<a asp-action="CreateFlight" class="btn btn-primary mb-3">Add New Flight</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Airline</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Departure</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.Airline.AirlineName</td>
+                <td>@f.DepartureAirport.AirportName</td>
+                <td>@f.ArrivalAirport.AirportName</td>
+                <td>@f.DepartureTime</td>
+                <td>
+                    <a asp-action="EditFlight" asp-route-id="@f.FlightId" class="btn btn-sm btn-warning">Edit</a>
+
+                    <form asp-action="DeleteFlight" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@f.FlightId" />
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>

@@ -1,0 +1,43 @@
+﻿@model SkyBooker.Models.Airline
+
+@{
+    ViewData["Title"] = "Airline Details";
+}
+
+<h2 class="mb-4">@Model.AirlineName Details</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3">
+                <img src="@Model.LogoUrl" class="img-fluid" alt="Logo" />
+            </div>
+            <div class="col-md-9">
+                <p><strong>Code:</strong> @Model.AirlineCode</p>
+                <p><strong>Country:</strong> @Model.Country</p>
+                <p><strong>Established:</strong> @Model.EstablishedYear</p>
+                <p><strong>Status:</strong> @Model.Status</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Flights Operated by @Model.AirlineName</h4>
+
+@if (!Model.Flights.Any())
+{
+    <p>No flights available.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var flight in Model.Flights)
+        {
+            <div class="col-md-6 mb-3">
+                @Html.Partial("_FlightCard", flight)
+            </div>
+        }
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>

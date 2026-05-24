@@ -1,0 +1,51 @@
+﻿@model SkyBooker.Models.Airline
+
+@{
+    ViewData["Title"] = "Create Airline";
+}
+
+<h2>Create Airline</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="AirlineName" class="form-label"></label>
+        <input asp-for="AirlineName" class="form-control" />
+        <span asp-validation-for="AirlineName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AirlineCode" class="form-label"></label>
+        <input asp-for="AirlineCode" class="form-control" />
+        <span asp-validation-for="AirlineCode" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Country" class="form-label"></label>
+        <input asp-for="Country" class="form-control" />
+        <span asp-validation-for="Country" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LogoUrl" class="form-label"></label>
+        <input asp-for="LogoUrl" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EstablishedYear" class="form-label"></label>
+        <input asp-for="EstablishedYear" class="form-control" />
+        <span asp-validation-for="EstablishedYear" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" class="form-control"
+                asp-items="Html.GetEnumSelectList<AirlineStatus>()"></select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

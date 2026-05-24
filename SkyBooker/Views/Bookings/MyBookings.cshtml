@@ -1,0 +1,91 @@
+﻿@model List<SkyBooker.Models.Booking>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container mt-4">
+    <h2>📋 My Bookings</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Reference</th>
+                        <th>Flight</th>
+                        <th>Date</th>
+                        <th>Passengers</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td><strong>@booking.BookingReference</strong></td>
+                            <td>
+                                @booking.Flight?.FlightNumber<br />
+                                <small>@booking.Flight?.DepartureAirport?.AirportCode → @booking.Flight?.ArrivalAirport?.AirportCode</small>
+                            </td>
+                            <td>@booking.BookingDate.ToString("MMM dd, yyyy")</td>
+                            <td>@booking.NumberOfPassengers</td>
+                            <td>$@booking.TotalPrice</td>
+                            <td>
+                                @{
+                                    var badgeClass = booking.BookingStatus switch
+                                    {
+                                        BookingStatus.Confirmed => "bg-success",
+                                        BookingStatus.Cancelled => "bg-danger",
+                                        BookingStatus.Completed => "bg-info",
+                                        _ => "bg-secondary"
+                                    };
+                                }
+                                <span class="badge @badgeClass">@booking.BookingStatus</span>
+                            </td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@booking.BookingId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i> Details
+                                </a>
+
+                                @if (booking.BookingStatus == BookingStatus.Confirmed)
+                                {
+                                    <form asp-action="Cancel" asp-route-id="@booking.BookingId"
+                                          method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Are you sure you want to cancel this booking?')">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <p>You have no bookings yet.</p>
+            <a asp-controller="Flights" asp-action="Search" class="btn btn-primary">
+                Search Flights
+            </a>
+        </div>
+    }
+</div>

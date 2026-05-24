@@ -1,0 +1,19 @@
+﻿@model IEnumerable<SkyBooker.Models.Flight>
+
+@{
+    ViewData["Title"] = "Flights";
+}
+
+<h2 class="mb-4">Available Flights</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No flights available.</div>
+}
+else
+{
+    foreach (var flight in Model)
+    {
+        <partial name="_FlightCard" model="flight" />
+    }
+}
